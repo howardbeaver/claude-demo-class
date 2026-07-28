@@ -34,8 +34,17 @@ Two rules keep this project working identically on macOS, on GitHub, and on Verc
 1. **All filenames are lowercase with hyphens.** macOS filesystems are
    case-*insensitive*; the Linux servers behind Vercel are case-*sensitive*.
    `Video/Sue-Vid1.MP4` works on a Mac and returns a 404 in production.
-2. **All asset references are relative with no leading slash** — `video/sue-vid1.mp4`,
-   never `/video/sue-vid1.mp4` or `../video/sue-vid1.mp4`.
+2. **All asset references are relative — never absolute.** No path in this project
+   begins with a `/`. A leading slash means "from the server root," which is a
+   different place locally than it is on a host.
+
+   Relative paths resolve from the file doing the referencing, so the two file
+   types differ, and both are correct:
+
+   | File | Reference | Why |
+   | --- | --- | --- |
+   | `index.html` | `video/sue-vid1.mp4` | HTML resolves from the page, which sits at the root |
+   | `css/style.css` | `../images/background.jpg` | CSS `url()` resolves from the stylesheet, one level down |
 
 ## Running locally
 

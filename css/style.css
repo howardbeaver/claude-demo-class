@@ -1,0 +1,232 @@
+/* ==========================================================================
+   MyVideoPlayer
+   All asset paths here are relative to this file (css/), so they step up
+   one level with ../  — e.g. ../images/background.jpg
+   ========================================================================== */
+
+/* --- Design tokens -------------------------------------------------------- */
+
+:root {
+  --navy: #1e2c5a;
+  --navy-light: #4a5c8f;
+  --navy-text: #1a2a56;
+  --bar: #d7d7d7;
+  --white: #ffffff;
+
+  --frame-width: 10px;
+  --hero-max: 660px;
+  --gallery-max: 490px;
+
+  --font-mono: "Courier New", Courier, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+}
+
+/* --- Base ----------------------------------------------------------------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  font-family: var(--font-sans);
+  color: var(--navy-text);
+
+  background-image: url("../images/background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* --- Header --------------------------------------------------------------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  padding: 18px 40px;
+  background-color: var(--bar);
+}
+
+.wordmark {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--navy-text);
+  text-decoration: none;
+}
+
+.site-nav ul {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  font-size: 17px;
+  color: #3a4a72;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--navy-text);
+  text-decoration: underline;
+}
+
+/* --- Main layout ---------------------------------------------------------- */
+
+.site-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+
+  padding: 16px;
+}
+
+/* --- Hero player ---------------------------------------------------------- */
+
+.hero {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-frame {
+  width: 100%;
+  max-width: var(--hero-max);
+
+  padding: var(--frame-width);
+  background-color: var(--navy);
+  border: 1px solid var(--navy-light);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+#hero-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1472 / 1080;   /* the videos' native ratio */
+  background-color: var(--white);
+  object-fit: contain;
+}
+
+/* --- Thumbnail gallery ---------------------------------------------------- */
+
+.gallery {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.thumbs {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+
+  width: 100%;
+  max-width: var(--gallery-max);
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+
+  background-color: var(--navy);
+  border: 1px solid var(--navy-light);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+.thumb {
+  display: block;
+  padding: 0;
+  border: 3px solid var(--white);
+  background: var(--white);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.thumb img {
+  display: block;
+  width: 137px;
+  height: auto;
+}
+
+.thumb:hover {
+  transform: translateY(-2px);
+}
+
+.thumb:focus-visible {
+  outline: 3px solid #ffd54a;
+  outline-offset: 2px;
+}
+
+/* The video currently loaded in the hero player. */
+.thumb.is-active {
+  border-color: #ffd54a;
+}
+
+/* --- Footer --------------------------------------------------------------- */
+
+.site-footer {
+  padding: 18px 16px;
+  background-color: var(--bar);
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--navy-text);
+}
+
+/* --- Responsive ----------------------------------------------------------- */
+
+@media (max-width: 700px) {
+  .site-header {
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 20px;
+  }
+
+  .wordmark {
+    font-size: 24px;
+  }
+
+  .site-nav ul {
+    gap: 24px;
+  }
+
+  .thumbs {
+    gap: 10px;
+  }
+
+  .thumb img {
+    width: 90px;
+  }
+}
+
+/* Background images can fight with scrolling on iOS; let it scroll normally. */
+@media (hover: none) {
+  body {
+    background-attachment: scroll;
+  }
+}
