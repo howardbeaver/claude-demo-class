@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyVideoPlayer</title>
+  <meta name="description" content="A video portfolio of my work.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="wordmark" href="index.html">MyVideoPlayer</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="site-main">
+
+    <!-- Hero player. The thumbnails below swap this video's src and poster. -->
+    <section class="hero" aria-label="Video player">
+      <div class="hero-frame">
+        <video
+          id="hero-video"
+          controls
+          playsinline
+          preload="metadata"
+          src="video/sue-vid1.mp4"
+          poster="posters/sue-vid1-frame.png">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </section>
+
+    <!-- Thumbnail gallery. Each button carries the paths for its video. -->
+    <section class="gallery" aria-label="Choose a video">
+      <ul class="thumbs">
+        <li>
+          <button
+            type="button"
+            class="thumb is-active"
+            aria-pressed="true"
+            data-video="video/sue-vid1.mp4"
+            data-poster="posters/sue-vid1-frame.png"
+            data-title="Video One">
+            <img src="posters/sue-vid1-thumb.png" alt="Play Video One">
+          </button>
+        </li>
+        <li>
+          <button
+            type="button"
+            class="thumb"
+            aria-pressed="false"
+            data-video="video/sue-vid2.mp4"
+            data-poster="posters/sue-vid2-frame.png"
+            data-title="Video Two">
+            <img src="posters/sue-vid2-thumb.png" alt="Play Video Two">
+          </button>
+        </li>
+        <li>
+          <button
+            type="button"
+            class="thumb"
+            aria-pressed="false"
+            data-video="video/sue-vid3.mp4"
+            data-poster="posters/sue-vid3-frame.png"
+            data-title="Video Three">
+            <img src="posters/sue-vid3-thumb.png" alt="Play Video Three">
+          </button>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>My Contact Information &ndash; My Social Media Links</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
