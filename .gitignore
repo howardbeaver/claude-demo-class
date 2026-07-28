@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+._*
+
+# Editor
+.vscode/
+.idea/
+
+# Node / tooling (not used in this project, but keeps stray installs out)
+node_modules/
+npm-debug.log*
+
+# Vercel
+.vercel
