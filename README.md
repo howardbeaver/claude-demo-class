@@ -46,6 +46,22 @@ Two rules keep this project working identically on macOS, on GitHub, and on Verc
    | `index.html` | `video/sue-vid1.mp4` | HTML resolves from the page, which sits at the root |
    | `css/style.css` | `../images/background.jpg` | CSS `url()` resolves from the stylesheet, one level down |
 
+## Adding more videos
+
+Any MP4 added to `video/` must be **faststart** — its `moov` box has to sit at the
+front of the file, before `mdat`. Many editors write `moov` last, which means a
+browser cannot render a single frame until it has downloaded the entire file.
+On a local disk that is instant and the problem is invisible; over a network the
+video stalls and shows an empty frame.
+
+To check and fix with ffmpeg:
+
+```bash
+ffmpeg -v error -i input.mp4 -c copy -movflags +faststart output.mp4
+```
+
+`-c copy` means nothing is re-encoded — it only relocates the index.
+
 ## Running locally
 
 Serve over HTTP rather than double-clicking `index.html`, so local behavior matches
