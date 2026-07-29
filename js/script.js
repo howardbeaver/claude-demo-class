@@ -16,28 +16,42 @@ document.addEventListener('DOMContentLoaded', function () {
     return;
   }
 
+  // play() must be called synchronously while the browser still considers us
+  // inside the click that triggered it. Safari treats a play() deferred to a
+  // later event (canplay, loadeddata, a timer) as programmatic rather than
+  // user-initiated and rejects it — and with preload="metadata" it also stops
+  // buffering after the metadata, so waiting for canplay first deadlocks:
+  // Safari waits for play() to buffer, the page waits for buffering to play().
+  function startPlayback() {
+    var attempt = heroVideo.play();
+
+    // Older browsers return undefined instead of a promise.
+    if (attempt && typeof attempt.catch === 'function') {
+      attempt.catch(function (error) {
+        // Never swallow this silently — a blocked play is exactly the failure
+        // that looks like "the video just stalls" with nothing in the console.
+        console.warn('MyVideoPlayer: playback was blocked —', error.name, error.message);
+      });
+    }
+  }
+
   function selectVideo(button) {
     var videoPath = button.dataset.video;
     var posterPath = button.dataset.poster;
 
     // Already playing this one? Just make sure it is running.
     if (heroVideo.getAttribute('src') === videoPath) {
-      heroVideo.play().catch(function () {});
+      startPlayback();
       return;
     }
 
-    // Wait until the new file actually has data before playing. Calling play()
-    // immediately after changing src is a race: the browser is still tearing
-    // down the old video and will cancel the play request.
-    heroVideo.addEventListener('canplay', function startPlayback() {
-      // play() returns a promise; browsers reject it when playback is blocked
-      // (for example, an autoplay policy). The catch keeps that from surfacing
-      // as an uncaught error.
-      heroVideo.play().catch(function () {});
-    }, { once: true });
-
     heroVideo.setAttribute('poster', posterPath);
     heroVideo.setAttribute('src', videoPath);
+
+    // Do NOT call load() here. Setting src already starts the media load
+    // algorithm; calling load() as well runs it twice, and the second pass
+    // cancels the play request queued by the first.
+    startPlayback();
 
     // Move the "currently playing" highlight to the clicked thumbnail.
     thumbs.forEach(function (thumb) {
