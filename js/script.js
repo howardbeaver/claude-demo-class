@@ -46,6 +46,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     heroVideo.setAttribute('poster', posterPath);
+    heroVideo.style.backgroundImage = 'url("' + posterPath + '")';
     heroVideo.setAttribute('src', videoPath);
 
     // Do NOT call load() here. Setting src already starts the media load

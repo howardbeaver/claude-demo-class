@@ -126,8 +126,16 @@ body {
   display: block;
   width: 100%;
   aspect-ratio: 1472 / 1080;   /* the videos' native ratio */
-  background-color: var(--white);
   object-fit: contain;
+
+  /* The script paints the current poster here as well as on the poster
+     attribute. A <video> shows its own background in the instant between
+     dropping the old frame and painting the new one; with a plain colour
+     that instant reads as a flash. Showing the poster makes it invisible. */
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
 }
 
 /* --- Thumbnail gallery ---------------------------------------------------- */

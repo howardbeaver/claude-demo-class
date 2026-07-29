@@ -16,7 +16,7 @@ claude-demo-class/
 │   └── background.jpg  # page background
 ├── posters/
 │   ├── sue-vid1-thumb.png   # gallery thumbnails
-│   ├── sue-vid1-frame.png   # hero poster frames
+│   ├── sue-vid1-frame.jpg   # hero poster frames, preloaded in index.html
 │   └── ...
 └── video/
     ├── sue-vid1.mp4

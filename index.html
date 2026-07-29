@@ -7,6 +7,13 @@
   <meta name="description" content="A video portfolio of my work.">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+
+  <!-- Fetch every poster up front. Without this, the first click on a
+       thumbnail has to download that video's poster before it can show
+       anything, and the player flashes empty while it waits. -->
+  <link rel="preload" as="image" href="posters/sue-vid1-frame.jpg">
+  <link rel="preload" as="image" href="posters/sue-vid2-frame.jpg">
+  <link rel="preload" as="image" href="posters/sue-vid3-frame.jpg">
 </head>
 <body>
 
@@ -32,7 +39,8 @@
           playsinline
           preload="metadata"
           src="video/sue-vid1.mp4"
-          poster="posters/sue-vid1-frame.png">
+          poster="posters/sue-vid1-frame.jpg"
+          style="background-image: url('posters/sue-vid1-frame.jpg')">
           Your browser does not support the video tag.
         </video>
       </div>
@@ -47,7 +55,7 @@
             class="thumb is-active"
             aria-pressed="true"
             data-video="video/sue-vid1.mp4"
-            data-poster="posters/sue-vid1-frame.png"
+            data-poster="posters/sue-vid1-frame.jpg"
             data-title="Video One">
             <img src="posters/sue-vid1-thumb.png" alt="Play Video One">
           </button>
@@ -58,7 +66,7 @@
             class="thumb"
             aria-pressed="false"
             data-video="video/sue-vid2.mp4"
-            data-poster="posters/sue-vid2-frame.png"
+            data-poster="posters/sue-vid2-frame.jpg"
             data-title="Video Two">
             <img src="posters/sue-vid2-thumb.png" alt="Play Video Two">
           </button>
@@ -69,7 +77,7 @@
             class="thumb"
             aria-pressed="false"
             data-video="video/sue-vid3.mp4"
-            data-poster="posters/sue-vid3-frame.png"
+            data-poster="posters/sue-vid3-frame.jpg"
             data-title="Video Three">
             <img src="posters/sue-vid3-thumb.png" alt="Play Video Three">
           </button>
